@@ -1,6 +1,6 @@
 :root{
-  --bg:hsl(240,22%,4%); --panel:hsl(240,18%,8%); --line:hsl(240,12%,18%);
-  --fg:hsl(40,20%,94%); --muted:hsl(240,8%,62%); --gold:hsl(39,58%,63%);
+  --bg:#f9fafb; --panel:#ffffff; --line:#e4e4e4;
+  --fg:#1c1b1f; --muted:#6b7280; --gold:#1433d6;
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -11,12 +11,12 @@ a:hover{text-decoration:underline}
 /* Links inside running text carry an underline so colour is not the only
    signal (WCAG 1.4.1, Lighthouse link-in-text-block). */
 p a,li a,td a,th a{text-decoration:underline;text-underline-offset:2px}
-header.top{border-bottom:1px solid var(--line);background:rgba(6,6,10,.92);position:sticky;top:0;z-index:10}
+header.top{border-bottom:1px solid var(--line);background:rgba(249,250,251,.92);position:sticky;top:0;z-index:10}
 .wrap{max-width:900px;margin:0 auto;padding:0 22px}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--fg);font-weight:700;letter-spacing:-.01em}
 .brand .mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:8px;
-  background:linear-gradient(135deg,var(--gold),hsl(30,45%,45%));color:#14100a;font-size:13px;font-weight:800}
+  background:linear-gradient(135deg,#4a63e6,var(--gold));color:#fff;font-size:13px;font-weight:800}
 .top nav a{color:var(--muted);margin-left:18px;font-size:14px;display:inline-block;padding:12px 0}
 .top nav a:hover{color:var(--fg)}
 main{padding:52px 0 72px}
@@ -24,11 +24,11 @@ h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(
 .sub{color:var(--muted);font-size:14px;margin:0 0 40px}
 h2{font-size:20px;margin:40px 0 10px;letter-spacing:-.01em}
 h3{font-size:16px;margin:26px 0 6px}
-p,li{color:hsl(40,12%,86%)}
+p,li{color:#3f3f46}
 ul,ol{padding-left:22px}
 li{margin:6px 0}
 .lang{display:inline-block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);
-  border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:46px 0 4px}
+  border:1px solid var(--line);border-radius:999px;padding:5px 12px;margin:46px 0 4px;background:var(--panel)}
 .divider{height:1px;background:var(--line);margin:56px 0 0}
 .callout{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--gold);
   border-radius:10px;padding:16px 18px;margin:22px 0}

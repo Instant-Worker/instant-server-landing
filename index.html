@@ -9,7 +9,7 @@
 <link rel="alternate" hreflang="id" href="https://instantserver.dev/">
 <link rel="alternate" hreflang="x-default" href="https://instantserver.dev/">
 <meta name="robots" content="index,follow,max-image-preview:large">
-<meta name="theme-color" content="#08080c">
+<meta name="theme-color" content="#f9fafb">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Instant Server">
 <meta property="og:locale" content="id_ID">
@@ -68,16 +68,16 @@
 </style>
 <style>
   :root{
-    --bg:#08080c;
-    --panel:rgba(255,255,255,.035);
-    --panel-2:rgba(255,255,255,.06);
-    --line:rgba(255,255,255,.10);
-    --line-2:rgba(255,255,255,.18);
-    --text:#f3f2ef;
-    --muted:#a6a6b4;
-    --gold:#d8b26a;
-    --gold-2:#f0d9a8;
-    --radius:16px;
+    --bg:#f9fafb;
+    --panel:#ffffff;
+    --panel-2:#f6f7fe;
+    --line:#e4e4e4;
+    --line-2:#c9c9c9;
+    --text:#1c1b1f;
+    --muted:#6b7280;
+    --brand:#1433d6;
+    --brand-2:#1029b0;
+    --radius:12px;
     --maxw:1140px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
@@ -89,11 +89,11 @@
     font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-  /* one gold wash behind the hero: the brand's only ambient gesture */
+  /* one soft brand wash behind the hero: the only ambient gesture */
   body::before{
     content:'';position:fixed;top:-40vh;left:50%;width:1100px;height:900px;
     transform:translateX(-50%);pointer-events:none;z-index:0;
-    background:radial-gradient(circle at 50% 40%,rgba(216,178,106,.13),transparent 62%);
+    background:radial-gradient(circle at 50% 40%,rgba(20,51,214,.07),transparent 62%);
   }
   a{color:inherit;text-decoration:none}
   .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
@@ -101,15 +101,15 @@
   header,main,footer{position:relative;z-index:1}
 
   a:focus-visible,button:focus-visible,summary:focus-visible{
-    outline:2px solid var(--gold-2);outline-offset:3px;border-radius:6px}
+    outline:2px solid var(--brand-2);outline-offset:3px;border-radius:6px}
 
   /* ---------- nav ---------- */
-  header{position:sticky;top:0;z-index:50;background:rgba(8,8,12,.88);
+  header{position:sticky;top:0;z-index:50;background:rgba(249,250,251,.88);
     backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;gap:32px;height:72px}
   .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.02em;font-size:18px}
   .mark{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
-    background:linear-gradient(140deg,var(--gold-2),var(--gold));color:#17130a;font-weight:800;font-size:14px}
+    background:linear-gradient(140deg,#4a63e6,var(--brand));color:#fff;font-weight:800;font-size:14px}
   .nav-links{display:flex;gap:clamp(14px,2vw,26px);margin-left:8px;font-size:14.5px;color:var(--muted)}
   .nav-links a{white-space:nowrap}
   .nav-links a:hover{color:var(--text)}
@@ -117,15 +117,15 @@
   .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;font-size:12.5px;font-weight:600}
   .lang button{background:none;border:0;color:var(--muted);padding:7px 12px;cursor:pointer;
     font-family:inherit;font-weight:600;min-width:38px;min-height:44px}
-  .lang button.on{background:rgba(255,255,255,.14);color:var(--text)}
+  .lang button.on{background:var(--panel-2);color:var(--brand)}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
     padding:12px 20px;border-radius:10px;font-size:14.5px;font-weight:600;
     border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s;
     font-family:inherit;white-space:nowrap;min-height:44px}
-  .btn-gold{background:var(--gold);color:#17130a}
-  .btn-gold:hover{background:var(--gold-2)}
+  .btn-brand{background:var(--brand);color:#fff}
+  .btn-brand:hover{background:var(--brand-2)}
   .btn-ghost{border-color:var(--line-2);color:var(--text);background:transparent}
-  .btn-ghost:hover{border-color:var(--gold);background:var(--panel)}
+  .btn-ghost:hover{border-color:var(--brand);background:var(--panel)}
   .btn-sm{padding:9px 15px;font-size:13.5px;min-height:38px}
   .burger{display:none;background:none;border:1px solid var(--line);border-radius:8px;
     color:var(--text);width:44px;height:44px;cursor:pointer;font-size:16px}
@@ -134,7 +134,7 @@
   .hero{padding:92px 0 76px}
   .hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:64px;align-items:end}
   h1{font-size:clamp(34px,5.2vw,62px);line-height:1.05;letter-spacing:-.035em;font-weight:800;max-width:22ch}
-  h1 .gold{color:var(--gold-2);font-style:italic;font-weight:400}
+  h1 .accent{color:var(--brand-2);font-style:italic;font-weight:400}
   .sub{max-width:56ch;margin-top:22px;color:var(--muted);font-size:clamp(15px,1.7vw,17.5px);line-height:1.6}
   .pricepanel{width:100%;border-collapse:collapse;font-size:14.5px}
   .pricepanel caption{text-align:left;color:var(--muted);font-size:12px;letter-spacing:.12em;
@@ -147,7 +147,7 @@
 
   /* ---------- section shell ---------- */
   section{padding:84px 0}
-  .rule{width:44px;height:2px;background:var(--gold);margin-bottom:22px}
+  .rule{width:44px;height:2px;background:var(--brand);margin-bottom:22px}
   h2{font-size:clamp(26px,3.4vw,38px);line-height:1.14;letter-spacing:-.03em;font-weight:800;max-width:24ch}
   .lead{color:var(--muted);max-width:60ch;margin-top:14px;font-size:16px}
   .split{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:56px;align-items:start}
@@ -165,10 +165,10 @@
     background:var(--panel);margin-top:30px;flex-wrap:wrap}
   .tab{background:none;border:0;color:var(--muted);padding:9px 18px;border-radius:7px;cursor:pointer;
     font-family:inherit;font-size:14px;font-weight:600;min-height:44px}
-  .tab.on{background:var(--gold);color:#17130a}
+  .tab.on{background:var(--brand);color:#fff}
   .tab:hover:not(.on){color:var(--text)}
   .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:36px}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+  .card{background:var(--panel);border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.04);border-radius:var(--radius);
     padding:26px 24px;display:flex;flex-direction:column;transition:border-color .2s}
   .card:hover{border-color:var(--line-2)}
   .card h3{font-size:18px;font-weight:800;letter-spacing:-.02em}
@@ -180,14 +180,14 @@
   .price i{font-style:normal;color:var(--muted);font-size:13px}
   .card ul{list-style:none;margin:18px 0 22px;display:grid;gap:9px;font-size:13.6px;color:var(--muted)}
   .card li{display:flex;gap:9px;align-items:flex-start}
-  .card li::before{content:"";flex:0 0 auto;width:5px;height:5px;margin-top:8px;border-radius:50%;background:var(--gold)}
+  .card li::before{content:"";flex:0 0 auto;width:5px;height:5px;margin-top:8px;border-radius:50%;background:var(--brand)}
   .card .btn{margin-top:auto}
 
   /* ---------- steps ---------- */
   .steps{list-style:none;counter-reset:s;margin-top:40px;display:grid;gap:0;max-width:760px}
   .steps li{counter-increment:s;padding:22px 0 22px 56px;border-top:1px solid var(--line);position:relative}
   .steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:22px;
-    font-size:13px;font-weight:800;color:var(--gold);letter-spacing:.08em}
+    font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em}
   .steps h3{font-size:15.5px;font-weight:700;margin-bottom:6px}
   .steps p{color:var(--muted);font-size:14.2px}
 
@@ -197,36 +197,36 @@
   summary{padding:18px 0;cursor:pointer;font-weight:600;font-size:15px;list-style:none;
     display:flex;justify-content:space-between;align-items:center;gap:16px}
   summary::-webkit-details-marker{display:none}
-  summary::after{content:"+";color:var(--gold);font-size:19px;font-weight:400;flex:0 0 auto}
+  summary::after{content:"+";color:var(--brand);font-size:19px;font-weight:400;flex:0 0 auto}
   details[open] summary::after{content:"\2212"}
   details p{padding:0 0 20px;color:var(--muted);font-size:14.4px;max-width:66ch}
-  details p a{color:var(--gold-2);text-decoration:underline}
+  details p a{color:var(--brand-2);text-decoration:underline}
 
   /* ---------- api snippet (plain block, no fake terminal chrome) ---------- */
-  .codeblock{border:1px solid var(--line);border-radius:var(--radius);background:rgba(255,255,255,.03);
+  .codeblock{border:1px solid var(--line);border-radius:var(--radius);background:#f6f7fe;
     padding:20px 22px;overflow-x:auto}
   .codecap{font-size:12.5px;color:var(--muted);margin-bottom:12px}
   .codeblock pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;
-    line-height:1.65;color:#e4e2dc;white-space:pre}
+    line-height:1.65;color:#1c1b1f;white-space:pre}
   .codeblock code{font-family:inherit}
 
   /* ---------- cta band ---------- */
   .band{border-radius:var(--radius);padding:52px 40px;border:1px solid var(--line);
-    background:linear-gradient(150deg,rgba(216,178,106,.10),rgba(255,255,255,.02) 60%)}
+    background:linear-gradient(150deg,rgba(20,51,214,.06),rgba(255,255,255,0) 60%)}
   .band h2{margin-bottom:12px}
   .band p{color:var(--muted);max-width:52ch}
 
   /* ---------- footer ---------- */
   footer{border-top:1px solid var(--line);padding:48px 0 36px}
   .fgrid{display:grid;grid-template-columns:1.7fr 1fr 1fr;gap:36px}
-  .fcol h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);
+  .fcol h2{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);
     margin-bottom:14px;font-weight:700}
   .fcol a,.fcol p{display:block;color:var(--muted);font-size:13.8px;margin-bottom:9px}
   .fcol a:hover{color:var(--text)}
   .fbot{margin-top:36px;padding-top:22px;border-top:1px solid var(--line);display:flex;
     justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12.8px}
   .fbot a{color:var(--muted)}
-  .fbot a:hover{color:var(--gold)}
+  .fbot a:hover{color:var(--brand)}
   .flegal{display:inline-flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
 
   @media (max-width:900px){
@@ -240,7 +240,7 @@
   @media (max-width:760px){
     .nav-links{display:none}
     .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;
-      gap:0;margin:0;padding:8px 24px 18px;background:#0b0b11;border-bottom:1px solid var(--line)}
+      gap:0;margin:0;padding:8px 24px 18px;background:#ffffff;border-bottom:1px solid var(--line)}
     .nav-links.open a{padding:14px 0;border-top:1px solid var(--line)}
     .burger{display:block}
     .nav-right .btn{display:none}
@@ -346,12 +346,12 @@
       <div>
         <h1>
           <span data-i18n="hero_t1">Infrastruktur kelas</span>
-          <span class="gold serif" data-i18n="hero_t2">enterprise</span>
+          <span class="accent serif" data-i18n="hero_t2">enterprise</span>
           <span data-i18n="hero_t3">untuk bisnis Anda.</span>
         </h1>
         <p class="sub" data-i18n="hero_sub">Cloud server, object storage kompatibel S3, dan API WhatsApp dalam satu tagihan bulanan Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.</p>
         <div class="cta">
-          <a class="btn btn-gold" href="#produk" data-i18n="hero_cta1">Lihat paket &amp; harga</a>
+          <a class="btn btn-brand" href="#produk" data-i18n="hero_cta1">Lihat paket &amp; harga</a>
           <a class="btn btn-ghost" href="/whatsapp-api" data-legal="whatsapp-api" data-i18n="hero_cta2">Dokumentasi API</a>
         </div>
       </div>
@@ -557,7 +557,7 @@
           <li><p data-i18n="wa_f3">Tanpa biaya per pesan, hanya biaya bulanan per nomor.</p></li>
         </ul>
         <div class="cta">
-          <a class="btn btn-gold" href="https://panel.instantserver.dev/products/whatsapp/wa-starter/checkout" data-i18n="wa_cta1">Mulai dari Rp 108.000/bulan</a>
+          <a class="btn btn-brand" href="https://panel.instantserver.dev/products/whatsapp/wa-starter/checkout" data-i18n="wa_cta1">Mulai dari Rp 108.000/bulan</a>
           <a class="btn btn-ghost" href="/whatsapp-api" data-legal="whatsapp-api" data-i18n="wa_cta2">Baca dokumentasi API</a>
         </div>
       </div>
@@ -608,7 +608,7 @@ Content-Type: application/json
         <h2 data-i18n="cta_title">Buat akun, pilih paket, layanan langsung jalan</h2>
         <p data-i18n="cta_sub">Pendaftaran terbuka. Tidak ada biaya setup dan tidak ada kontrak minimum.</p>
         <div class="cta">
-          <a class="btn btn-gold" href="https://panel.instantserver.dev/register" data-i18n="cta_btn1">Buat akun di portal</a>
+          <a class="btn btn-brand" href="https://panel.instantserver.dev/register" data-i18n="cta_btn1">Buat akun di portal</a>
           <a class="btn btn-ghost" href="mailto:support@instantserver.dev" data-i18n="cta_btn2">Email support</a>
         </div>
       </div>
