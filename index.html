@@ -209,6 +209,14 @@
   .codeblock pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.8px;
     line-height:1.65;color:#1c1b1f;white-space:pre}
   .codeblock code{font-family:inherit}
+  /* ---------- AI ---------- */
+  .ai-h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
+  .ai-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+  .ai-price{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px 18px;display:flex;flex-direction:column;gap:4px;
+    box-shadow:0 1px 2px rgba(16,24,40,.04)}
+  .ai-price b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
+  .ai-price span{font-size:13.2px;color:var(--muted);font-variant-numeric:tabular-nums}
 
   /* ---------- cta band ---------- */
   .band{border-radius:var(--radius);padding:52px 40px;border:1px solid var(--line);
@@ -232,6 +240,7 @@
   @media (max-width:900px){
     .split{grid-template-columns:1fr;gap:34px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .ai-prices{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hero-grid{grid-template-columns:1fr;gap:34px}
     .featlist{grid-template-columns:1fr;gap:0}
     .featlist li:nth-child(2){border-top:1px solid var(--line);padding-top:22px}
@@ -247,6 +256,7 @@
   }
   @media (max-width:600px){
     .grid{grid-template-columns:1fr}
+    .ai-prices{grid-template-columns:1fr}
     .hero{padding:60px 0 48px}
     section{padding:56px 0}
     .band{padding:36px 22px}
@@ -325,6 +335,7 @@
     <a class="brand" href="#top"><span class="mark" aria-hidden="true">IS</span> Instant Server</a>
     <nav class="nav-links" id="nav-links" aria-label="Navigasi utama">
       <a href="#produk" data-i18n="nav_products">Produk</a>
+      <a href="#ai" data-i18n="nav_ai">AI</a>
       <a href="#keunggulan" data-i18n="nav_features">Keunggulan</a>
       <a href="#cara" data-i18n="nav_how">Cara Kerja</a>
       <a href="#faq">FAQ</a>
@@ -349,7 +360,7 @@
           <span class="accent serif" data-i18n="hero_t2">enterprise</span>
           <span data-i18n="hero_t3">untuk bisnis Anda.</span>
         </h1>
-        <p class="sub" data-i18n="hero_sub">Cloud server, object storage kompatibel S3, dan API WhatsApp dalam satu tagihan bulanan Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.</p>
+        <p class="sub" data-i18n="hero_sub">Cloud server, object storage kompatibel S3, API WhatsApp, dan token AI dalam satu saldo Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.</p>
         <div class="cta">
           <a class="btn btn-brand" href="#produk" data-i18n="hero_cta1">Lihat paket &amp; harga</a>
           <a class="btn btn-ghost" href="/whatsapp-api" data-legal="whatsapp-api" data-i18n="hero_cta2">Dokumentasi API</a>
@@ -572,6 +583,64 @@ Content-Type: application/json
     </div>
   </section>
 
+  <section id="ai">
+    <div class="wrap split">
+      <div>
+        <div class="rule"></div>
+        <h2 data-i18n="ai_title">Token AI, dibayar dari saldo yang sama</h2>
+        <p class="lead" data-i18n="ai_p">Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI — pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.</p>
+        <ul class="featlist" style="grid-template-columns:1fr;margin-top:26px">
+          <li><p data-i18n="ai_f1">Base URL dan API key sendiri per aplikasi, dengan batas pemakaian per key.</p></li>
+          <li><p data-i18n="ai_f2">Harga per 1 juta token dalam Rupiah, sama untuk semua model di satu daftar.</p></li>
+          <li><p data-i18n="ai_f3">Top up lewat QRIS, VA, atau kartu. Saldo langsung bisa dipakai.</p></li>
+        </ul>
+        <div class="cta">
+          <a class="btn btn-brand" href="https://panel.instantserver.dev/ai" data-i18n="ai_cta1">Buat API key di portal</a>
+          <a class="btn btn-ghost" href="#ai-harga" data-i18n="ai_cta2">Lihat harga model</a>
+        </div>
+      </div>
+      <div class="codeblock">
+        <p class="codecap" data-i18n="ai_code">Kompatibel dengan OpenAI SDK — cukup ganti base URL</p>
+        <pre><code>curl https://ai.instantserver.dev/v1/chat/completions \
+  -H "Authorization: Bearer YOUR_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"model":"deepseek-v4-1-flash",
+       "messages":[{"role":"user","content":"Halo!"}]}'</code></pre>
+      </div>
+    </div>
+
+    <div class="wrap" id="ai-harga" style="margin-top:56px">
+      <h3 class="ai-h3" data-i18n="ai_price_title">Harga model unggulan</h3>
+      <p class="lead" data-i18n="ai_price_lead">Rupiah per 1 juta token. Daftar lengkap ada di portal.</p>
+      <div class="ai-prices">
+        <div class="ai-price">
+          <b data-i18n="ai_m1n">DeepSeek V4.1 Flash</b>
+          <span data-i18n="ai_m1p">Rp 4.225 input · Rp 7.800 output</span>
+        </div>
+        <div class="ai-price">
+          <b data-i18n="ai_m2n">GLM 5.3 Flash</b>
+          <span data-i18n="ai_m2p">Rp 2.600 input · Rp 7.800 output</span>
+        </div>
+        <div class="ai-price">
+          <b data-i18n="ai_m3n">GPT-6 Luna</b>
+          <span data-i18n="ai_m3p">Rp 2.275 input · Rp 11.050 output</span>
+        </div>
+        <div class="ai-price">
+          <b data-i18n="ai_m4n">Claude Haiku 5.5</b>
+          <span data-i18n="ai_m4p">Rp 3.900 input · Rp 19.500 output</span>
+        </div>
+        <div class="ai-price">
+          <b data-i18n="ai_m5n">Gemini 3.8 Flash</b>
+          <span data-i18n="ai_m5p">Rp 7.800 input · Rp 39.000 output</span>
+        </div>
+        <div class="ai-price">
+          <b data-i18n="ai_m6n">Claude Sonnet 5</b>
+          <span data-i18n="ai_m6p">Rp 32.500 input · Rp 162.500 output</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="cara">
     <div class="wrap">
       <div class="rule"></div>
@@ -628,6 +697,7 @@ Content-Type: application/json
         <a href="#produk" data-i18n="tab_vps">Cloud Server</a>
         <a href="#produk" data-i18n="tab_sto">Object Storage</a>
         <a href="#produk" data-i18n="tab_wa">WhatsApp Gateway</a>
+        <a href="#ai" data-i18n="foot_ai">AI &amp; Token</a>
         <a href="/whatsapp-api" data-legal="whatsapp-api" data-i18n="foot_docs">Dokumentasi API</a>
       </div>
       <div class="fcol">
@@ -650,21 +720,38 @@ let curLang = 'id';
 const I18N = {
   id: {
     page_title:"Instant Server: Cloud Server, Object Storage & API WhatsApp",
-    page_desc:"Cloud server, object storage kompatibel S3, dan API WhatsApp dalam satu tagihan bulanan Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.",
+    page_desc:"Cloud server, object storage kompatibel S3, API WhatsApp, dan token AI dalam satu saldo Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.",
     nav_products:"Produk", nav_features:"Keunggulan", nav_how:"Cara Kerja", nav_cta:"Buat akun",
+    nav_ai:"AI",
+    ai_title:"Token AI, dibayar dari saldo yang sama",
+    ai_p:"Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI — pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.",
+    ai_f1:"Base URL dan API key sendiri per aplikasi, dengan batas pemakaian per key.",
+    ai_f2:"Harga per 1 juta token dalam Rupiah, sama untuk semua model di satu daftar.",
+    ai_f3:"Top up lewat QRIS, VA, atau kartu. Saldo langsung bisa dipakai.",
+    ai_cta1:"Buat API key di portal", ai_cta2:"Lihat harga model",
+    ai_code:"Kompatibel dengan OpenAI SDK — cukup ganti base URL",
+    ai_price_title:"Harga model unggulan",
+    ai_price_lead:"Rupiah per 1 juta token. Daftar lengkap ada di portal.",
+    ai_m1n:"DeepSeek V4.1 Flash", ai_m1p:"Rp 4.225 input · Rp 7.800 output",
+    ai_m2n:"GLM 5.3 Flash", ai_m2p:"Rp 2.600 input · Rp 7.800 output",
+    ai_m3n:"GPT-6 Luna", ai_m3p:"Rp 2.275 input · Rp 11.050 output",
+    ai_m4n:"Claude Haiku 5.5", ai_m4p:"Rp 3.900 input · Rp 19.500 output",
+    ai_m5n:"Gemini 3.8 Flash", ai_m5p:"Rp 7.800 input · Rp 39.000 output",
+    ai_m6n:"Claude Sonnet 5", ai_m6p:"Rp 32.500 input · Rp 162.500 output",
     hero_t1:"Infrastruktur kelas", hero_t2:"enterprise", hero_t3:"untuk bisnis Anda.",
-    hero_sub:"Cloud server, object storage kompatibel S3, dan API WhatsApp dalam satu tagihan bulanan Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.",
+    hero_sub:"Cloud server, object storage kompatibel S3, API WhatsApp, dan token AI dalam satu saldo Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.",
     pl_cap:"Harga mulai, per bulan",
     hero_cta1:"Lihat paket & harga", hero_cta2:"Dokumentasi API",
     feat_title:"Apa yang Anda dapat",
-    feat_lead:"Tujuh hal yang benar-benar berjalan di layanan ini, bukan daftar fitur yang belum jadi.",
+    feat_lead:"Delapan hal yang benar-benar berjalan di layanan ini, bukan daftar fitur yang belum jadi.",
     f1t:"Aktif setelah pembayaran", f1d:"Provisioning berjalan otomatis begitu pembayaran terkonfirmasi. Tidak ada antrean aktivasi manual.",
     f2t:"Container terpisah per layanan", f2d:"Setiap layanan punya container sendiri, jadi beban satu aplikasi tidak menyentuh yang lain.",
     f3t:"HTTPS dan TLS otomatis", f3d:"Subdomain, sertifikat, dan perpanjangannya diurus sistem. Anda tidak perlu menyentuh DNS.",
     f4t:"Image Docker apa pun", f4d:"Bawa image yang sudah Anda pakai. Tidak ada runtime khusus yang harus dipelajari.",
     f5t:"Storage kompatibel S3", f5d:"Pakai SDK S3 atau rclone yang sudah ada. Endpoint dan access key Anda sendiri.",
     f6t:"API WhatsApp dari nomor sendiri", f6d:"Tautkan nomor lewat QR di portal, lalu kirim OTP dan notifikasi lewat REST API. Tanpa biaya per pesan.",
-    f7t:"Satu tagihan bulanan", f7d:"Semua layanan, termasuk add-on, ditagih dalam Rupiah di satu invoice.",
+    f7t:"Token AI dari saldo yang sama", f7d:"Puluhan model lewat satu API yang kompatibel dengan OpenAI, dipotong dari saldo akun Anda.",
+    f8t:"Satu tagihan bulanan", f8d:"Semua layanan, termasuk add-on, ditagih dalam Rupiah di satu invoice.",
     prod_title:"Pilih paketnya",
     prod_lead:"Harga per bulan dalam Rupiah, sudah termasuk bandwidth. Bisa berhenti kapan saja.",
     tab_vps:"Cloud Server", tab_sto:"Object Storage", tab_wa:"WhatsApp Gateway",
@@ -710,8 +797,8 @@ const I18N = {
     cta_title:"Buat akun, pilih paket, layanan langsung jalan",
     cta_sub:"Pendaftaran terbuka. Tidak ada biaya setup dan tidak ada kontrak minimum.",
     cta_btn1:"Buat akun di portal", cta_btn2:"Email support",
-    foot_about:"Cloud server, object storage, dan API WhatsApp dari PT Inovasi Pemuda Bangsa. Ditagih bulanan dalam Rupiah.",
-    foot_prod:"Produk", foot_support:"Dukungan", foot_docs:"Dokumentasi API",
+    foot_about:"Cloud server, object storage, API WhatsApp, dan token AI dari PT Inovasi Pemuda Bangsa. Ditagih bulanan dalam Rupiah.",
+    foot_prod:"Produk", foot_support:"Dukungan", foot_docs:"Dokumentasi API", foot_ai:"AI & Token",
     foot_contact:"Email support", foot_status:"Status layanan",
     foot_terms:"Syarat Layanan", foot_privacy:"Kebijakan Privasi", foot_refund:"Kebijakan Refund",
     foot_operator:"Dioperasikan oleh PT Inovasi Pemuda Bangsa.", foot_rights:"Seluruh hak dilindungi.",
@@ -719,21 +806,38 @@ const I18N = {
   },
   en: {
     page_title:"Instant Server: Cloud Servers, Object Storage & WhatsApp API",
-    page_desc:"Cloud servers, S3-compatible object storage, and a WhatsApp API on one monthly Rupiah invoice. No setup fees, live once payment clears.",
+    page_desc:"Cloud servers, S3-compatible object storage, a WhatsApp API, and AI tokens on one Rupiah balance. No setup fees, live once payment clears.",
     nav_products:"Products", nav_features:"What You Get", nav_how:"How It Works", nav_cta:"Create account",
+    nav_ai:"AI",
+    ai_title:"AI tokens, paid from the balance you already have",
+    ai_p:"One OpenAI-compatible API for dozens of models: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. No separate subscription and no AI-only wallet — usage is deducted straight from your account balance, in Rupiah.",
+    ai_f1:"Your own base URL and API keys per application, with a usage cap on each key.",
+    ai_f2:"Rupiah per million tokens, the same list for every model.",
+    ai_f3:"Top up by QRIS, VA, or card. The balance is usable immediately.",
+    ai_cta1:"Create an API key in the portal", ai_cta2:"See model pricing",
+    ai_code:"OpenAI SDK compatible — change the base URL only",
+    ai_price_title:"Selected model pricing",
+    ai_price_lead:"Rupiah per million tokens. The full list lives in the portal.",
+    ai_m1n:"DeepSeek V4.1 Flash", ai_m1p:"Rp 4,225 in · Rp 7,800 out",
+    ai_m2n:"GLM 5.3 Flash", ai_m2p:"Rp 2,600 in · Rp 7,800 out",
+    ai_m3n:"GPT-6 Luna", ai_m3p:"Rp 2,275 in · Rp 11,050 out",
+    ai_m4n:"Claude Haiku 5.5", ai_m4p:"Rp 3,900 in · Rp 19,500 out",
+    ai_m5n:"Gemini 3.8 Flash", ai_m5p:"Rp 7,800 in · Rp 39,000 out",
+    ai_m6n:"Claude Sonnet 5", ai_m6p:"Rp 32,500 in · Rp 162,500 out",
     hero_t1:"Enterprise-grade", hero_t2:"infrastructure", hero_t3:"for your business.",
-    hero_sub:"Cloud servers, S3-compatible object storage, and a WhatsApp API on one monthly Rupiah invoice. No setup fees, live once payment clears.",
+    hero_sub:"Cloud servers, S3-compatible object storage, a WhatsApp API, and AI tokens on one Rupiah balance. No setup fees, live once payment clears.",
     pl_cap:"Starting prices, per month",
     hero_cta1:"See plans & pricing", hero_cta2:"Read the API docs",
     feat_title:"What you actually get",
-    feat_lead:"Seven things that run today, not a list of features still on the roadmap.",
+    feat_lead:"Eight things that run today, not a list of features still on the roadmap.",
     f1t:"Live once payment clears", f1d:"Provisioning runs automatically when the payment confirms. No manual activation queue.",
     f2t:"One container per service", f2d:"Each service gets its own container, so load on one app does not reach the others.",
     f3t:"HTTPS and TLS handled", f3d:"Subdomain, certificate, and renewal are managed for you. You never touch DNS.",
     f4t:"Any Docker image", f4d:"Bring the image you already run. There is no custom runtime to learn.",
     f5t:"S3-compatible storage", f5d:"Use the S3 SDK or rclone you already have. Your own endpoint and access keys.",
     f6t:"WhatsApp API on your number", f6d:"Link a number by QR in the portal, then send OTPs and notifications over REST. No per-message fee.",
-    f7t:"One monthly invoice", f7d:"Every service, add-ons included, billed in Rupiah on a single invoice.",
+    f7t:"AI tokens from the same balance", f7d:"Dozens of models through one OpenAI-compatible API, deducted from your account balance.",
+    f8t:"One monthly invoice", f8d:"Every service, add-ons included, billed in Rupiah on a single invoice.",
     prod_title:"Pick a plan",
     prod_lead:"Monthly pricing in Rupiah, bandwidth included. Cancel any time.",
     tab_vps:"Cloud Server", tab_sto:"Object Storage", tab_wa:"WhatsApp Gateway",
@@ -779,8 +883,8 @@ const I18N = {
     cta_title:"Create an account, pick a plan, and it runs",
     cta_sub:"Registration is open. No setup fees and no minimum contract.",
     cta_btn1:"Create an account", cta_btn2:"Email support",
-    foot_about:"Cloud servers, object storage, and a WhatsApp API from PT Inovasi Pemuda Bangsa. Billed monthly in Rupiah.",
-    foot_prod:"Products", foot_support:"Support", foot_docs:"API docs",
+    foot_about:"Cloud servers, object storage, a WhatsApp API, and AI tokens from PT Inovasi Pemuda Bangsa. Billed monthly in Rupiah.",
+    foot_prod:"Products", foot_support:"Support", foot_docs:"API docs", foot_ai:"AI & Tokens",
     foot_contact:"Email support", foot_status:"Service status",
     foot_terms:"Terms of Service", foot_privacy:"Privacy Policy", foot_refund:"Refund Policy",
     foot_operator:"Operated by PT Inovasi Pemuda Bangsa.", foot_rights:"All rights reserved.",
