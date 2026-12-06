@@ -21,6 +21,9 @@ Push to `master` and Coolify rebuilds.
 ## Editing
 
 - Prices, specs, and copy live in `index.html`.
+- The AI model table (`#ai-rows`) is generated: after a kenari price change,
+  regenerate `config.yaml` in `/root/instant-ai`, then run
+  `python3 tools/ai-models.py /root/instant-ai` here. Never edit those rows by hand.
 - Every user-facing string is in the `I18N` object at the bottom; the element
   carries `data-i18n="key"`, and both `id` and `en` must contain the same keys.
 - Buy buttons point at the billing portal checkout:

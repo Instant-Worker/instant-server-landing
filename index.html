@@ -210,13 +210,31 @@
     line-height:1.65;color:#1c1b1f;white-space:pre}
   .codeblock code{font-family:inherit}
   /* ---------- AI ---------- */
+  #ai-harga{scroll-margin-top:88px}
   .ai-h3{font-size:19px;font-weight:700;letter-spacing:-.015em;margin-bottom:6px}
-  .ai-prices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
-  .ai-price{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:16px 18px;display:flex;flex-direction:column;gap:4px;
-    box-shadow:0 1px 2px rgba(16,24,40,.04)}
-  .ai-price b{font-size:14.5px;font-weight:700;letter-spacing:-.01em}
-  .ai-price span{font-size:13.2px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ai-search{margin-top:20px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .ai-search input{flex:1 1 240px;min-height:44px;padding:10px 14px;font-family:inherit;font-size:14.5px;
+    border:1px solid var(--line-2);border-radius:10px;background:#fff;color:var(--text)}
+  .ai-search input:focus-visible{outline:2px solid var(--brand-2);outline-offset:2px}
+  .ai-count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ai-tablewrap{margin-top:18px;border:1px solid var(--line);border-radius:var(--radius);
+    background:var(--panel);overflow-x:auto}
+  .ai-table{width:100%;border-collapse:collapse;font-size:14px;min-width:560px}
+  .ai-table th,.ai-table td{padding:11px 16px;text-align:left;border-top:1px solid var(--line);vertical-align:top}
+  .ai-table thead th{background:var(--panel-2);font-size:11.5px;text-transform:uppercase;
+    letter-spacing:.1em;color:var(--muted);font-weight:700;border-top:0;white-space:nowrap}
+  .ai-table thead th.num{text-align:right}
+  .ai-table td b{font-weight:700;letter-spacing:-.01em}
+  .ai-table .mid{display:block;font-size:12.2px;color:var(--muted);margin-top:2px;
+    font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+  .ai-table td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .ai-table tr.grp th{padding-top:18px;font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;
+    color:var(--brand);font-weight:700;background:none}
+  .ai-table tbody tr:hover td{background:rgba(20,51,214,.035)}
+  .ai-more{margin-top:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .ai-note{font-size:12.8px;color:var(--muted);margin-top:14px;max-width:70ch}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;
+    clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
   /* ---------- cta band ---------- */
   .band{border-radius:var(--radius);padding:52px 40px;border:1px solid var(--line);
@@ -240,7 +258,6 @@
   @media (max-width:900px){
     .split{grid-template-columns:1fr;gap:34px}
     .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .ai-prices{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hero-grid{grid-template-columns:1fr;gap:34px}
     .featlist{grid-template-columns:1fr;gap:0}
     .featlist li:nth-child(2){border-top:1px solid var(--line);padding-top:22px}
@@ -256,12 +273,17 @@
   }
   @media (max-width:600px){
     .grid{grid-template-columns:1fr}
-    .ai-prices{grid-template-columns:1fr}
     .hero{padding:60px 0 48px}
     section{padding:56px 0}
     .band{padding:36px 22px}
     .fgrid{grid-template-columns:1fr}
     h1{max-width:100%}
+    /* phone: model + the two prices; the slug and context column would force a scroll */
+    .ai-table{min-width:0;font-size:13px}
+    .ai-table th,.ai-table td{padding:10px 9px}
+    .ai-table .mid,.ai-table th:nth-child(2),.ai-table td:nth-child(2){display:none}
+    .ai-table th:first-child,.ai-table td:first-child{padding-left:14px}
+    .ai-table th:last-child,.ai-table td:last-child{padding-right:14px}
   }
 </style>
 <script type="application/ld+json">
@@ -588,7 +610,7 @@ Content-Type: application/json
       <div>
         <div class="rule"></div>
         <h2 data-i18n="ai_title">Token AI, dibayar dari saldo yang sama</h2>
-        <p class="lead" data-i18n="ai_p">Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI — pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.</p>
+        <p class="lead" data-i18n="ai_p">Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI: pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.</p>
         <ul class="featlist" style="grid-template-columns:1fr;margin-top:26px">
           <li><p data-i18n="ai_f1">Base URL dan API key sendiri per aplikasi, dengan batas pemakaian per key.</p></li>
           <li><p data-i18n="ai_f2">Harga per 1 juta token dalam Rupiah, sama untuk semua model di satu daftar.</p></li>
@@ -600,7 +622,7 @@ Content-Type: application/json
         </div>
       </div>
       <div class="codeblock">
-        <p class="codecap" data-i18n="ai_code">Kompatibel dengan OpenAI SDK — cukup ganti base URL</p>
+        <p class="codecap" data-i18n="ai_code">Kompatibel dengan OpenAI SDK, cukup ganti base URL</p>
         <pre><code>curl https://ai.instantserver.dev/v1/chat/completions \
   -H "Authorization: Bearer YOUR_API_KEY" \
   -H "Content-Type: application/json" \
@@ -610,34 +632,116 @@ Content-Type: application/json
     </div>
 
     <div class="wrap" id="ai-harga" style="margin-top:56px">
-      <h3 class="ai-h3" data-i18n="ai_price_title">Harga model unggulan</h3>
-      <p class="lead" data-i18n="ai_price_lead">Rupiah per 1 juta token. Daftar lengkap ada di portal.</p>
-      <div class="ai-prices">
-        <div class="ai-price">
-          <b data-i18n="ai_m1n">DeepSeek V4.1 Flash</b>
-          <span data-i18n="ai_m1p">Rp 4.225 input · Rp 7.800 output</span>
-        </div>
-        <div class="ai-price">
-          <b data-i18n="ai_m2n">GLM 5.3 Flash</b>
-          <span data-i18n="ai_m2p">Rp 2.600 input · Rp 7.800 output</span>
-        </div>
-        <div class="ai-price">
-          <b data-i18n="ai_m3n">GPT-6 Luna</b>
-          <span data-i18n="ai_m3p">Rp 2.275 input · Rp 11.050 output</span>
-        </div>
-        <div class="ai-price">
-          <b data-i18n="ai_m4n">Claude Haiku 5.5</b>
-          <span data-i18n="ai_m4p">Rp 3.900 input · Rp 19.500 output</span>
-        </div>
-        <div class="ai-price">
-          <b data-i18n="ai_m5n">Gemini 3.8 Flash</b>
-          <span data-i18n="ai_m5p">Rp 7.800 input · Rp 39.000 output</span>
-        </div>
-        <div class="ai-price">
-          <b data-i18n="ai_m6n">Claude Sonnet 5</b>
-          <span data-i18n="ai_m6p">Rp 32.500 input · Rp 162.500 output</span>
-        </div>
+      <h3 class="ai-h3" data-i18n="ai_price_title">Harga semua model</h3>
+      <p class="lead" data-i18n="ai_price_lead">Rupiah per 1 juta token, harga jual yang Anda bayar. Input dan output dipisah, diambil dari daftar harga yang sama dengan yang dipakai sistem penagihan.</p>
+      <div class="ai-search">
+        <label class="sr-only" for="ai-q" data-i18n="ai_search_label">Cari model</label>
+        <input id="ai-q" type="search" autocomplete="off" placeholder="Cari model, misalnya sonnet atau kimi" data-i18n-placeholder="ai_search_ph">
+        <span class="ai-count" id="ai-count" aria-live="polite"></span>
       </div>
+      <div class="ai-tablewrap">
+        <table class="ai-table">
+          <thead>
+            <tr>
+              <th scope="col" data-i18n="ai_th_model">Model</th>
+              <th scope="col" class="num" data-i18n="ai_th_ctx">Konteks</th>
+              <th scope="col" class="num" data-i18n="ai_th_in">Input / 1 jt</th>
+              <th scope="col" class="num" data-i18n="ai_th_out">Output / 1 jt</th>
+            </tr>
+          </thead>
+          <tbody id="ai-rows">
+            <tr class="grp"><th scope="rowgroup" colspan="4">Anthropic</th></tr>
+            <tr><td><b>Claude Haiku 5.5</b><span class="mid">claude-haiku-5-5</span></td><td class="num">1M</td><td class="num">Rp 3.900</td><td class="num">Rp 19.500</td></tr>
+            <tr><td><b>Claude Sonnet 5</b><span class="mid">claude-sonnet-5</span></td><td class="num">1M</td><td class="num">Rp 32.500</td><td class="num">Rp 162.500</td></tr>
+            <tr><td><b>Claude Sonnet 5.5</b><span class="mid">claude-sonnet-5-5</span></td><td class="num">1M</td><td class="num">Rp 52.000</td><td class="num">Rp 260.000</td></tr>
+            <tr><td><b>Claude Sonnet 4.6</b><span class="mid">claude-sonnet-4-6</span></td><td class="num">1M</td><td class="num">Rp 81.900</td><td class="num">Rp 403.000</td></tr>
+            <tr><td><b>Claude Opus 5.5</b><span class="mid">claude-opus-5-5</span></td><td class="num">1M</td><td class="num">Rp 104.000</td><td class="num">Rp 520.000</td></tr>
+            <tr><td><b>Claude Opus 4.7</b><span class="mid">claude-opus-4-7</span></td><td class="num">1M</td><td class="num">Rp 130.000</td><td class="num">Rp 676.000</td></tr>
+            <tr><td><b>Claude Opus 4.8</b><span class="mid">claude-opus-4-8</span></td><td class="num">1M</td><td class="num">Rp 130.000</td><td class="num">Rp 676.000</td></tr>
+            <tr><td><b>Claude Opus 5</b><span class="mid">claude-opus-5</span></td><td class="num">1M</td><td class="num">Rp 130.000</td><td class="num">Rp 650.000</td></tr>
+            <tr><td><b>Claude Fable 5</b><span class="mid">claude-fable-5</span></td><td class="num">1M</td><td class="num">Rp 273.000</td><td class="num">Rp 1.300.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">DeepSeek</th></tr>
+            <tr><td><b>DeepSeek V4 Flash</b><span class="mid">deepseek-v4-flash</span></td><td class="num">1M</td><td class="num">Rp 4.225</td><td class="num">Rp 7.800</td></tr>
+            <tr><td><b>DeepSeek V4.1 Flash</b><span class="mid">deepseek-v4-1-flash</span></td><td class="num">1M</td><td class="num">Rp 4.225</td><td class="num">Rp 7.800</td></tr>
+            <tr><td><b>DeepSeek V4.1 Flash Abliterated</b><span class="mid">deepseek-v4-1-flash-abliterated</span></td><td class="num">1M</td><td class="num">Rp 4.225</td><td class="num">Rp 15.600</td></tr>
+            <tr><td><b>DeepSeek V4 Pro</b><span class="mid">deepseek-v4-pro</span></td><td class="num">1M</td><td class="num">Rp 16.250</td><td class="num">Rp 48.750</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Google</th></tr>
+            <tr><td><b>Gemini 3.1 Flash Lite</b><span class="mid">gemini-3-1-flash-lite</span></td><td class="num">1049K</td><td class="num">Rp 6.500</td><td class="num">Rp 39.000</td></tr>
+            <tr><td><b>Gemini 3.6 Flash</b><span class="mid">gemini-3-6-flash</span></td><td class="num">1049K</td><td class="num">Rp 7.800</td><td class="num">Rp 39.000</td></tr>
+            <tr><td><b>Gemini 3.7 Flash</b><span class="mid">gemini-3-7-flash</span></td><td class="num">1049K</td><td class="num">Rp 7.800</td><td class="num">Rp 39.000</td></tr>
+            <tr><td><b>Gemini 3.8 Flash</b><span class="mid">gemini-3-8-flash</span></td><td class="num">1049K</td><td class="num">Rp 7.800</td><td class="num">Rp 39.000</td></tr>
+            <tr><td><b>Gemini 3.1 Pro</b><span class="mid">gemini-3-1-pro</span></td><td class="num">1049K</td><td class="num">Rp 27.300</td><td class="num">Rp 162.500</td></tr>
+            <tr><td><b>Gemini 4 Hydrogen</b><span class="mid">gemini-4-hydrogen</span></td><td class="num">1049K</td><td class="num">Rp 42.900</td><td class="num">Rp 221.000</td></tr>
+            <tr><td><b>Gemini 4 Neon</b><span class="mid">gemini-4-neon</span></td><td class="num">1049K</td><td class="num">Rp 85.800</td><td class="num">Rp 429.000</td></tr>
+            <tr><td><b>Gemini 4 Argon</b><span class="mid">gemini-4-argon</span></td><td class="num">1049K</td><td class="num">Rp 114.400</td><td class="num">Rp 572.000</td></tr>
+            <tr><td><b>Gemini 4 Carbon</b><span class="mid">gemini-4-carbon</span></td><td class="num">1049K</td><td class="num">Rp 114.400</td><td class="num">Rp 572.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Meta</th></tr>
+            <tr><td><b>Muse Ember 1.0</b><span class="mid">muse-ember-1-0</span></td><td class="num">1049K</td><td class="num">Rp 2.600</td><td class="num">Rp 10.400</td></tr>
+            <tr><td><b>Muse Spark 1.2 Contributor</b><span class="mid">muse-spark-1-2-contributor</span></td><td class="num">1049K</td><td class="num">Rp 2.600</td><td class="num">Rp 5.200</td></tr>
+            <tr><td><b>Muse Spark 1.3 Contributor</b><span class="mid">muse-spark-1-3-contributor</span></td><td class="num">1049K</td><td class="num">Rp 2.600</td><td class="num">Rp 5.200</td></tr>
+            <tr><td><b>Muse Spark 1.2</b><span class="mid">muse-spark-1-2</span></td><td class="num">1049K</td><td class="num">Rp 26.000</td><td class="num">Rp 104.000</td></tr>
+            <tr><td><b>Muse Spark 1.3</b><span class="mid">muse-spark-1-3</span></td><td class="num">1049K</td><td class="num">Rp 26.000</td><td class="num">Rp 104.000</td></tr>
+            <tr><td><b>Muse Wonder 1.0</b><span class="mid">muse-wonder-1-0</span></td><td class="num">1008K</td><td class="num">Rp 91.000</td><td class="num">Rp 455.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">MiniMax</th></tr>
+            <tr><td><b>MiniMax-M3.1-Flash</b><span class="mid">minimax-m3-1-flash</span></td><td class="num">1M</td><td class="num">Rp 4.160</td><td class="num">Rp 16.900</td></tr>
+            <tr><td><b>MiniMax-M2.7</b><span class="mid">minimax-m2-7</span></td><td class="num">197K</td><td class="num">Rp 8.190</td><td class="num">Rp 32.500</td></tr>
+            <tr><td><b>MiniMax-M3</b><span class="mid">minimax-m3</span></td><td class="num">1049K</td><td class="num">Rp 8.190</td><td class="num">Rp 32.500</td></tr>
+            <tr><td><b>MiniMax-M2.7-Highspeed</b><span class="mid">minimax-m2-7-highspeed</span></td><td class="num">205K</td><td class="num">Rp 13.520</td><td class="num">Rp 54.600</td></tr>
+            <tr><td><b>MiniMax-M4</b><span class="mid">minimax-m4</span></td><td class="num">1M</td><td class="num">Rp 20.800</td><td class="num">Rp 78.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Moonshot</th></tr>
+            <tr><td><b>Kimi K2.6</b><span class="mid">kimi-k2-6</span></td><td class="num">262K</td><td class="num">Rp 13.000</td><td class="num">Rp 65.000</td></tr>
+            <tr><td><b>Kimi K2.7 Code</b><span class="mid">kimi-k2-7-code</span></td><td class="num">262K</td><td class="num">Rp 13.000</td><td class="num">Rp 65.000</td></tr>
+            <tr><td><b>Kimi K3.1 Pro</b><span class="mid">kimi-k3-1-pro</span></td><td class="num">1049K</td><td class="num">Rp 18.200</td><td class="num">Rp 182.000</td></tr>
+            <tr><td><b>Kimi K3</b><span class="mid">kimi-k3</span></td><td class="num">1049K</td><td class="num">Rp 24.700</td><td class="num">Rp 247.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">NVIDIA</th></tr>
+            <tr><td><b>Laguna XS 2.1</b><span class="mid">laguna-xs-2-1:free</span></td><td class="num">262K</td><td class="num">Rp 1.560</td><td class="num">Rp 3.250</td></tr>
+            <tr><td><b>Nemotron 3 Super 120B A12B</b><span class="mid">nemotron-3-super-120b-a12b</span></td><td class="num">262K</td><td class="num">Rp 2.210</td><td class="num">Rp 10.920</td></tr>
+            <tr><td><b>Nemotron 3 Ultra 550B A55B</b><span class="mid">nemotron-3-ultra-550b-a55b</span></td><td class="num">1M</td><td class="num">Rp 15.600</td><td class="num">Rp 97.500</td></tr>
+            <tr><td><b>Nemotron 3 Ultra 550B A55B</b><span class="mid">nemotron-3-ultra-550b-a55b:free</span></td><td class="num">1M</td><td class="num">Rp 15.600</td><td class="num">Rp 97.500</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">OpenAI</th></tr>
+            <tr><td><b>GPT OSS 120B</b><span class="mid">gpt-oss-120b</span></td><td class="num">128K</td><td class="num">Rp 819</td><td class="num">Rp 4.550</td></tr>
+            <tr><td><b>GPT OSS 20B</b><span class="mid">gpt-oss-20b</span></td><td class="num">128K</td><td class="num">Rp 819</td><td class="num">Rp 3.510</td></tr>
+            <tr><td><b>GPT-6 Luna</b><span class="mid">gpt-6-luna</span></td><td class="num">1050K</td><td class="num">Rp 2.275</td><td class="num">Rp 11.050</td></tr>
+            <tr><td><b>GPT-5.6 Luna</b><span class="mid">gpt-5-6-luna</span></td><td class="num">1050K</td><td class="num">Rp 4.550</td><td class="num">Rp 26.000</td></tr>
+            <tr><td><b>GPT-6.1 Terra</b><span class="mid">gpt-6-1-terra</span></td><td class="num">1050K</td><td class="num">Rp 26.000</td><td class="num">Rp 130.000</td></tr>
+            <tr><td><b>GPT-6 Sol</b><span class="mid">gpt-6-sol</span></td><td class="num">1050K</td><td class="num">Rp 52.000</td><td class="num">Rp 260.000</td></tr>
+            <tr><td><b>GPT-6.1 Sol</b><span class="mid">gpt-6-1-sol</span></td><td class="num">1050K</td><td class="num">Rp 52.000</td><td class="num">Rp 260.000</td></tr>
+            <tr><td><b>GPT-6.2 Sol</b><span class="mid">gpt-6-2-sol</span></td><td class="num">920K</td><td class="num">Rp 52.000</td><td class="num">Rp 260.000</td></tr>
+            <tr><td><b>GPT-5.6 Sol</b><span class="mid">gpt-5-6-sol</span></td><td class="num">1050K</td><td class="num">Rp 67.600</td><td class="num">Rp 403.000</td></tr>
+            <tr><td><b>GPT-6.2 Astra</b><span class="mid">gpt-6-2-astra</span></td><td class="num">1050K</td><td class="num">Rp 208.000</td><td class="num">Rp 1.040.000</td></tr>
+            <tr><td><b>GPT-6 Astra</b><span class="mid">gpt-6-astra</span></td><td class="num">1050K</td><td class="num">Rp 260.000</td><td class="num">Rp 1.300.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Qwen</th></tr>
+            <tr><td><b>Qwen3.8 Flash</b><span class="mid">qwen3-8-flash</span></td><td class="num">1M</td><td class="num">Rp 3.900</td><td class="num">Rp 9.750</td></tr>
+            <tr><td><b>Qwen4 35B A3B Uncensored</b><span class="mid">qwen4-35b-a3b-uncensored</span></td><td class="num">1049K</td><td class="num">Rp 4.290</td><td class="num">Rp 22.100</td></tr>
+            <tr><td><b>Qwen3.8 27B Uncensored</b><span class="mid">qwen3-8-27b-uncensored</span></td><td class="num">262K</td><td class="num">Rp 6.500</td><td class="num">Rp 32.500</td></tr>
+            <tr><td><b>Qwen3.7 Plus</b><span class="mid">qwen3-7-plus</span></td><td class="num">1M</td><td class="num">Rp 8.710</td><td class="num">Rp 33.800</td></tr>
+            <tr><td><b>Qwen3.8 Max</b><span class="mid">qwen3-8-max</span></td><td class="num">&ndash;</td><td class="num">Rp 54.600</td><td class="num">Rp 156.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">StepFun</th></tr>
+            <tr><td><b>Step 3.7 Flash</b><span class="mid">step-3-7-flash</span></td><td class="num">256K</td><td class="num">Rp 5.460</td><td class="num">Rp 31.200</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Tencent</th></tr>
+            <tr><td><b>Hy4 Flash</b><span class="mid">hy4-flash</span></td><td class="num">1049K</td><td class="num">Rp 1.625</td><td class="num">Rp 6.500</td></tr>
+            <tr><td><b>Hy3</b><span class="mid">hy3</span></td><td class="num">197K</td><td class="num">Rp 3.510</td><td class="num">Rp 14.300</td></tr>
+            <tr><td><b>Hy4</b><span class="mid">hy4</span></td><td class="num">1049K</td><td class="num">Rp 7.800</td><td class="num">Rp 27.300</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Thinking Machines</th></tr>
+            <tr><td><b>Inkling 2 Mini Uncensored</b><span class="mid">inkling-2-mini-uncensored</span></td><td class="num">262K</td><td class="num">Rp 3.250</td><td class="num">Rp 16.250</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Xiaomi</th></tr>
+            <tr><td><b>MiMo-V2.6-Flash</b><span class="mid">mimo-v2-6-flash</span></td><td class="num">1049K</td><td class="num">Rp 3.900</td><td class="num">Rp 7.800</td></tr>
+            <tr><td><b>MiMo-V2.6-Pro</b><span class="mid">mimo-v2-6-pro</span></td><td class="num">1049K</td><td class="num">Rp 11.700</td><td class="num">Rp 23.400</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">Z.ai</th></tr>
+            <tr><td><b>GLM-4.7-Flash</b><span class="mid">glm-4-7-flash:free</span></td><td class="num">200K</td><td class="num">Rp 1.430</td><td class="num">Rp 10.010</td></tr>
+            <tr><td><b>GLM-5.3-Flash</b><span class="mid">glm-5-3-flash</span></td><td class="num">1M</td><td class="num">Rp 2.600</td><td class="num">Rp 7.800</td></tr>
+            <tr><td><b>GLM-5.4</b><span class="mid">glm-5-4</span></td><td class="num">1M</td><td class="num">Rp 3.250</td><td class="num">Rp 39.000</td></tr>
+            <tr><td><b>GLM-5.2</b><span class="mid">glm-5-2</span></td><td class="num">1049K</td><td class="num">Rp 6.500</td><td class="num">Rp 78.000</td></tr>
+            <tr><td><b>GLM-5.3</b><span class="mid">glm-5-3</span></td><td class="num">1M</td><td class="num">Rp 6.500</td><td class="num">Rp 78.000</td></tr>
+            <tr class="grp"><th scope="rowgroup" colspan="4">xAI</th></tr>
+            <tr><td><b>Grok 4.5</b><span class="mid">grok-4-5</span></td><td class="num">500K</td><td class="num">Rp 52.000</td><td class="num">Rp 156.000</td></tr>
+            <tr><td><b>Grok 4.6</b><span class="mid">grok-4-6</span></td><td class="num">500K</td><td class="num">Rp 52.000</td><td class="num">Rp 156.000</td></tr>
+            <tr><td><b>Grok 4.7</b><span class="mid">grok-4-7</span></td><td class="num">500K</td><td class="num">Rp 52.000</td><td class="num">Rp 156.000</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="ai-note" id="ai-empty" hidden data-i18n="ai_empty">Tidak ada model yang cocok. Coba kata kunci lain.</p>
+      <p class="ai-note" data-i18n="ai_price_note">Harga bisa berubah saat daftar model diperbarui. Saldo terpotong sesuai token yang benar-benar terpakai, bukan per permintaan.</p>
     </div>
   </section>
 
@@ -724,20 +828,19 @@ const I18N = {
     nav_products:"Produk", nav_features:"Keunggulan", nav_how:"Cara Kerja", nav_cta:"Buat akun",
     nav_ai:"AI",
     ai_title:"Token AI, dibayar dari saldo yang sama",
-    ai_p:"Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI — pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.",
+    ai_p:"Satu API yang kompatibel dengan OpenAI untuk puluhan model: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. Tidak ada langganan terpisah dan tidak ada saldo khusus AI: pemakaian dipotong langsung dari saldo akun Anda, dalam Rupiah.",
     ai_f1:"Base URL dan API key sendiri per aplikasi, dengan batas pemakaian per key.",
     ai_f2:"Harga per 1 juta token dalam Rupiah, sama untuk semua model di satu daftar.",
     ai_f3:"Top up lewat QRIS, VA, atau kartu. Saldo langsung bisa dipakai.",
     ai_cta1:"Buat API key di portal", ai_cta2:"Lihat harga model",
-    ai_code:"Kompatibel dengan OpenAI SDK — cukup ganti base URL",
-    ai_price_title:"Harga model unggulan",
-    ai_price_lead:"Rupiah per 1 juta token. Daftar lengkap ada di portal.",
-    ai_m1n:"DeepSeek V4.1 Flash", ai_m1p:"Rp 4.225 input · Rp 7.800 output",
-    ai_m2n:"GLM 5.3 Flash", ai_m2p:"Rp 2.600 input · Rp 7.800 output",
-    ai_m3n:"GPT-6 Luna", ai_m3p:"Rp 2.275 input · Rp 11.050 output",
-    ai_m4n:"Claude Haiku 5.5", ai_m4p:"Rp 3.900 input · Rp 19.500 output",
-    ai_m5n:"Gemini 3.8 Flash", ai_m5p:"Rp 7.800 input · Rp 39.000 output",
-    ai_m6n:"Claude Sonnet 5", ai_m6p:"Rp 32.500 input · Rp 162.500 output",
+    ai_code:"Kompatibel dengan OpenAI SDK, cukup ganti base URL",
+    ai_price_title:"Harga semua model",
+    ai_price_lead:"Rupiah per 1 juta token, harga jual yang Anda bayar. Input dan output dipisah, diambil dari daftar harga yang sama dengan yang dipakai sistem penagihan.",
+    ai_search_label:"Cari model", ai_search_ph:"Cari model, misalnya sonnet atau kimi",
+    ai_th_model:"Model", ai_th_ctx:"Konteks", ai_th_in:"Input / 1 jt", ai_th_out:"Output / 1 jt",
+    ai_count_unit:"model",
+    ai_empty:"Tidak ada model yang cocok. Coba kata kunci lain.",
+    ai_price_note:"Harga mengikuti daftar model yang aktif. Saldo terpotong sesuai token yang benar-benar terpakai, bukan per permintaan.",
     hero_t1:"Infrastruktur kelas", hero_t2:"enterprise", hero_t3:"untuk bisnis Anda.",
     hero_sub:"Cloud server, object storage kompatibel S3, API WhatsApp, dan token AI dalam satu saldo Rupiah. Tanpa biaya setup, aktif setelah pembayaran terkonfirmasi.",
     pl_cap:"Harga mulai, per bulan",
@@ -810,20 +913,19 @@ const I18N = {
     nav_products:"Products", nav_features:"What You Get", nav_how:"How It Works", nav_cta:"Create account",
     nav_ai:"AI",
     ai_title:"AI tokens, paid from the balance you already have",
-    ai_p:"One OpenAI-compatible API for dozens of models: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. No separate subscription and no AI-only wallet — usage is deducted straight from your account balance, in Rupiah.",
+    ai_p:"One OpenAI-compatible API for dozens of models: DeepSeek, Claude, Gemini, GPT, Qwen, Kimi. No separate subscription and no AI-only wallet: usage is deducted straight from your account balance, in Rupiah.",
     ai_f1:"Your own base URL and API keys per application, with a usage cap on each key.",
     ai_f2:"Rupiah per million tokens, the same list for every model.",
     ai_f3:"Top up by QRIS, VA, or card. The balance is usable immediately.",
     ai_cta1:"Create an API key in the portal", ai_cta2:"See model pricing",
-    ai_code:"OpenAI SDK compatible — change the base URL only",
-    ai_price_title:"Selected model pricing",
-    ai_price_lead:"Rupiah per million tokens. The full list lives in the portal.",
-    ai_m1n:"DeepSeek V4.1 Flash", ai_m1p:"Rp 4,225 in · Rp 7,800 out",
-    ai_m2n:"GLM 5.3 Flash", ai_m2p:"Rp 2,600 in · Rp 7,800 out",
-    ai_m3n:"GPT-6 Luna", ai_m3p:"Rp 2,275 in · Rp 11,050 out",
-    ai_m4n:"Claude Haiku 5.5", ai_m4p:"Rp 3,900 in · Rp 19,500 out",
-    ai_m5n:"Gemini 3.8 Flash", ai_m5p:"Rp 7,800 in · Rp 39,000 out",
-    ai_m6n:"Claude Sonnet 5", ai_m6p:"Rp 32,500 in · Rp 162,500 out",
+    ai_code:"OpenAI SDK compatible, change the base URL only",
+    ai_price_title:"Pricing for every model",
+    ai_price_lead:"Rupiah per million tokens, the sell price you pay. Input and output are listed separately, straight from the same price list the billing system uses.",
+    ai_search_label:"Search models", ai_search_ph:"Search a model, e.g. sonnet or kimi",
+    ai_th_model:"Model", ai_th_ctx:"Context", ai_th_in:"Input / 1M", ai_th_out:"Output / 1M",
+    ai_count_unit:"models",
+    ai_empty:"No model matches that search. Try another keyword.",
+    ai_price_note:"Prices follow the active model list. Your balance is charged for the tokens actually used, not per request.",
     hero_t1:"Enterprise-grade", hero_t2:"infrastructure", hero_t3:"for your business.",
     hero_sub:"Cloud servers, S3-compatible object storage, a WhatsApp API, and AI tokens on one Rupiah balance. No setup fees, live once payment clears.",
     pl_cap:"Starting prices, per month",
@@ -899,6 +1001,11 @@ function setLang(lang){
     const k = el.getAttribute('data-i18n');
     if(dict[k] !== undefined) el.textContent = dict[k];
   });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>{
+    const k = el.getAttribute('data-i18n-placeholder');
+    if(dict[k] !== undefined) el.setAttribute('placeholder', dict[k]);
+  });
+  if(window.aiPriceApply) window.aiPriceApply();
   // keys that intentionally carry markup (links inside an answer)
   document.querySelectorAll('[data-i18n-html]').forEach(el=>{
     const k = el.getAttribute('data-i18n-html');
@@ -952,6 +1059,34 @@ document.getElementById('yr').textContent = new Date().getFullYear();
   burger.addEventListener('click', () => setOpen(!links.classList.contains('open')));
   links.addEventListener('click', (e) => { if(e.target.tagName === 'A') setOpen(false); });
   document.addEventListener('keydown', (e) => { if(e.key === 'Escape') setOpen(false); });
+})();
+
+// AI price table: filter the static rows in place, no fetch, no pagination
+(function(){
+  const q = document.getElementById('ai-q');
+  const tbody = document.getElementById('ai-rows');
+  const count = document.getElementById('ai-count');
+  const empty = document.getElementById('ai-empty');
+  if(!q || !tbody || !count) return;
+  const rows = Array.from(tbody.querySelectorAll('tr:not(.grp)'));
+  window.aiPriceApply = function(){
+    const term = q.value.trim().toLowerCase();
+    let shown = 0;
+    rows.forEach(r=>{
+      const hit = !term || r.textContent.toLowerCase().indexOf(term) !== -1;
+      r.hidden = !hit;
+      if(hit) shown++;
+    });
+    tbody.querySelectorAll('tr.grp').forEach(g=>{
+      let s = g.nextElementSibling, any = false;
+      while(s && !s.classList.contains('grp')){ if(!s.hidden) any = true; s = s.nextElementSibling; }
+      g.hidden = !any;
+    });
+    count.textContent = shown + ' ' + (I18N[curLang] || I18N.id).ai_count_unit;
+    if(empty) empty.hidden = shown !== 0;
+  };
+  q.addEventListener('input', window.aiPriceApply);
+  window.aiPriceApply();
 })();
 
 (function(){
